@@ -274,6 +274,9 @@ impl App {
             clips: jobs::clips(&link),
             loader: Loader::new(&link),
         };
+
+        jobs::gpu(&link);
+
         let mut a = App {
             gfx,
             st,
@@ -1014,6 +1017,10 @@ impl App {
                 if let Some(t) = top {
                     st.top = t;
                 }
+                self.dirty |= topic::STATS;
+            }
+            Msg::Gpu(gpu) => {
+                st.gpu = Some(gpu);
                 self.dirty |= topic::STATS;
             }
             Msg::Copied(c) => self.copied(c),
